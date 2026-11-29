@@ -2,14 +2,11 @@ class Solution {
 public:
 const int M=1e9+7;
     int countValidStrings(int n, int k) {
-        vector<int>res(n,26);
-        for(int i=0;i<n-k;i++){
-           res[i+k]=25;
+        int res=1;
+        for(int i=0;i<n;i++){
+          if(i>=k) res=(1LL*res*25)%M;
+          else res=(1LL*res*26)%M;
         }
-        int ans=1;
-        for(auto x:res){
-            ans=(1LL*ans*x)%M;;
-        }
-        return ans;
+        return res;
     }
 };
