@@ -5,8 +5,8 @@ public:
         for(auto num:nums){
             string s=to_string(num);
             reverse(s.begin(),s.end());
-            int n=stoi(s);
-            if(!st.count(n)) return num;
+            int x=stoi(s);
+            if(!st.count(x)) return num;
         }
         return -1;
     }
