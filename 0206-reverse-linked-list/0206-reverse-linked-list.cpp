@@ -5,7 +5,7 @@ public:
         ListNode* curr=head;
         ListNode* nxt=head;
         while(curr){
-           nxt=curr->next;
+           nxt=nxt->next;
            curr->next=prev;
            prev=curr;
            curr=nxt;
