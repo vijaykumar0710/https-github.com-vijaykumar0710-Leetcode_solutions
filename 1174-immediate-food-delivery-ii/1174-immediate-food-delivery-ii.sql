@@ -9,5 +9,5 @@ cte2 AS(
     JOIN cte c 
     ON d.order_date=c.order_date AND d.customer_id=c.customer_id
 )
-SELECT ROUND((SUM(IF(order_date=delivery_date,1,0))*100)/(COUNT(*)),2) as immediate_percentage
+SELECT ROUND(AVG(order_date=delivery_date)*100,2) as immediate_percentage
 FROM cte2
