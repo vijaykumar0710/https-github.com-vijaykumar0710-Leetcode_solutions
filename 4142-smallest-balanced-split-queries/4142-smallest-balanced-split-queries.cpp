@@ -15,29 +15,32 @@ public:
         vector<int> res(m, -1);
         unordered_map<string, int> mp;
         for (int k = 0; k < m; k++) {
-            auto &q = queries[k];
+            auto& q = queries[k];
             char l = q[0], r = q[1];
             if (mp.find(q) != mp.end())
                 res[k] = mp[q];
             else {
-                for (int i = 0; i < n; i++) {
+                int ll = 0, rr = n - 1;
+                int ans = -1;
+                while (ll <= rr) {
+                    int mid = ll + (rr - ll) / 2;
                     int left = 0, right = 0;
                     for (char ch = l; ch <= r; ch++) {
-                        if (t[ch - 'a'][i])
+                        if (t[ch - 'a'][mid])
                             left++;
-                        if (t[ch - 'a'][n - 1] - t[ch - 'a'][i])
+                        if (t[ch - 'a'][n - 1] - t[ch - 'a'][mid])
                             right++;
                     }
-                    if (left > right){
-                        mp[q]=-1;
-                        break;
-                        }
                     if (left == right) {
-                        res[k] = i;
-                        mp[q] = i;
-                        break;
-                    }
+                        ans = mid;
+                        rr = mid - 1;
+                    } else if (left > right) {
+                        rr = mid - 1;
+                    } else
+                        ll = mid + 1;
                 }
+                res[k] = ans;
+                mp[q] = ans;
             }
         }
         return res;
