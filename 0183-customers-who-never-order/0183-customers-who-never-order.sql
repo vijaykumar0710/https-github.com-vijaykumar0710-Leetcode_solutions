@@ -1,7 +1,5 @@
 SELECT name AS "Customers"
 FROM Customers c
-WHERE NOT EXISTS(
-    SELECT customerId 
-    FROM Orders o
-    where c.id=o.customerId 
-)
+LEFT JOIN Orders o
+ON c.id=o.customerId
+WHERE ISNULL(o.customerId)
