@@ -2,9 +2,9 @@ class Solution {
 public:
     int subarrayBitwiseORs(vector<int>& arr) {
         int n=arr.size();
-        set<int>ans,prev;
+        unordered_set<int>ans,prev;
         for(int i=0;i<n;i++){
-            set<int>temp;
+            unordered_set<int>temp;
             temp.insert(arr[i]);
             ans.insert(arr[i]);
             for(auto x:prev){
