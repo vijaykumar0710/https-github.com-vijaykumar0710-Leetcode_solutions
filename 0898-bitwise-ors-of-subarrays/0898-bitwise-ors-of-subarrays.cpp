@@ -11,7 +11,7 @@ public:
                 temp.insert(x|arr[i]);
                 ans.insert(x|arr[i]);
             }
-            prev=temp;
+            prev=move(temp);
         }
         return (int)ans.size();
     }
