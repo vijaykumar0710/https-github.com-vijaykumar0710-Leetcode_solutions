@@ -8,7 +8,7 @@ public:
            map<pair<int,int>,long long>temp;
            temp[{nums[i],nums[i]}]++;
            res++;
-           for(auto [x,fr]:prev){
+           for(auto &[x,fr]:prev){
              temp[{(nums[i]&x.first),gcd(nums[i],x.second)}]+=fr;
              if((nums[i]&x.first)==gcd(nums[i],x.second)) res+=fr;
            }
