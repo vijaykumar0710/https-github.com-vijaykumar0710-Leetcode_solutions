@@ -6,9 +6,7 @@ public:
         for(int i=0;i<n;i++) mp[arr[i]]++;
         for(auto str:arr){
             if(mp[str]>1) continue;
-            else{
-                k--;
-            }
+            else k--;
             if(k==0) return str;
         }
         return "";
