@@ -2,7 +2,7 @@ WITH cte AS (
     SELECT player_id,
            event_date,
            ROW_NUMBER() OVER (PARTITION BY player_id ORDER BY event_date) AS rnk,
-           LEAD(event_date) OVER (PARTITION BY player_id ORDER BY event_date) AS next_date
+           LEAD(event_date,1) OVER (PARTITION BY player_id ORDER BY event_date) AS next_date
     FROM Activity
 )
 SELECT ROUND(
