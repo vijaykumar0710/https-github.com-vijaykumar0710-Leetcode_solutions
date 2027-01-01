@@ -15,7 +15,7 @@ ListNode* reversell(ListNode* head){
     ListNode* curr=head;
     ListNode* nxt=head;
     while(curr){
-        nxt=nxt->next;
+        nxt=curr->next;
         curr->next=prev;
         prev=curr;
         curr=nxt;
